@@ -7,7 +7,7 @@ defineProps({
 </script>
 
 <template>
-  <div v-if="items?.length" class="card border-0">
+  <div v-if="items && items.length > 0" class="card border-0">
     <h2 class="h6 text-uppercase fw-bold text-dark border-bottom border-2 border-warning pb-2 mb-3">
       {{ titulo }}
     </h2>

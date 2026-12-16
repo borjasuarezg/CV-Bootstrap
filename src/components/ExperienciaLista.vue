@@ -5,7 +5,7 @@ defineProps({
 </script>
 
 <template>
-  <div v-if="experiencia?.length">
+  <div v-if="experiencia && experiencia.length > 0">
     <h2 class="h5 text-uppercase fw-bold border-bottom border-2 border-warning pb-2 mb-3">
       Experiencia profesional
     </h2>
@@ -24,7 +24,7 @@ defineProps({
           <span v-if="puesto.estado" class="badge bg-primary">{{ puesto.estado }}</span>
         </div>
 
-        <ul v-if="puesto.responsabilidades?.length" class="mt-3 mb-0">
+        <ul v-if="puesto.responsabilidades && puesto.responsabilidades.length > 0" class="mt-3 mb-0">
           <li v-for="(responsabilidad, i) in puesto.responsabilidades" :key="i">
             {{ responsabilidad }}
           </li>

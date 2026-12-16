@@ -2,7 +2,6 @@
 import { ref } from 'vue'
 import CabeceraCV from './components/CabeceraCV.vue'
 import DatosLista from './components/DatosLista.vue'
-import PerfilYTecnicas from './components/PerfilYTecnicas.vue'
 import ExperienciaLista from './components/ExperienciaLista.vue'
 import FormacionGrid from './components/FormacionGrid.vue'
 import LogrosYTecnicas from './components/LogrosYTecnicas.vue'
@@ -128,46 +127,64 @@ const cv = ref({
       <div class="row g-0">
         <aside class="col-lg-4 bg-body-secondary p-3 p-lg-4">
           <DatosLista
-            v-if="cv.datosPersonales?.length"
+            v-if="cv.datosPersonales && cv.datosPersonales.length > 0"
             titulo="DATOS PERSONALES"
             modo="clave-valor"
             :items="cv.datosPersonales"
             class="mb-4"
           />
           <DatosLista
-            v-if="cv.competencias?.length"
+            v-if="cv.competencias && cv.competencias.length > 0"
             titulo="COMPETENCIAS"
             modo="nivel"
             :items="cv.competencias"
             class="mb-4"
           />
           <DatosLista
-            v-if="cv.idiomas?.length"
+            v-if="cv.idiomas && cv.idiomas.length > 0"
             titulo="IDIOMAS"
             modo="clave-valor"
             :items="cv.idiomas"
             class="mb-4"
           />
-          <PerfilYTecnicas
-            v-if="cv.perfil || cv.tecnicasClave?.length"
-            :perfil="cv.perfil"
-            :tecnicas="cv.tecnicasClave"
-          />
+
+          <div v-if="cv.perfil" class="card border-warning mb-4">
+            <div class="card-header bg-warning text-dark fw-bold">
+              {{ cv.perfil.titulo }}
+            </div>
+            <div class="card-body">
+              <h3 v-if="cv.perfil.destacado" class="h6 fw-bold">{{ cv.perfil.destacado }}</h3>
+              <p v-if="cv.perfil.descripcion" class="mb-0 text-secondary">{{ cv.perfil.descripcion }}</p>
+            </div>
+          </div>
+
+          <div v-if="cv.tecnicasClave && cv.tecnicasClave.length > 0" class="card border-0">
+            <h2 class="h6 text-uppercase fw-bold border-bottom border-2 border-warning pb-2 mb-3">
+              TÉCNICAS CLAVE
+            </h2>
+            <div class="d-flex flex-wrap gap-2">
+              <span
+                v-for="(tecnica, index) in cv.tecnicasClave"
+                :key="index"
+                class="badge bg-dark"
+              >{{ tecnica }}</span>
+            </div>
+          </div>
         </aside>
 
         <section class="col-lg-8 bg-white p-3 p-lg-4">
           <ExperienciaLista
-            v-if="cv.experiencia?.length"
+            v-if="cv.experiencia && cv.experiencia.length > 0"
             :experiencia="cv.experiencia"
             class="mb-4"
           />
           <FormacionGrid
-            v-if="cv.formacion?.length"
+            v-if="cv.formacion && cv.formacion.length > 0"
             :formacion="cv.formacion"
             class="mb-4"
           />
           <LogrosYTecnicas
-            v-if="cv.logros || cv.tecnicasTransformaciones?.length || cv.enfrentamientos?.length"
+            v-if="cv.logros || (cv.tecnicasTransformaciones && cv.tecnicasTransformaciones.length > 0) || (cv.enfrentamientos && cv.enfrentamientos.length > 0)"
             :logros="cv.logros"
             :tecnicas="cv.tecnicasTransformaciones"
             :enfrentamientos="cv.enfrentamientos"

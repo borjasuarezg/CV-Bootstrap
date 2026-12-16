@@ -5,7 +5,7 @@ defineProps({
 </script>
 
 <template>
-  <div v-if="formacion?.length">
+  <div v-if="formacion && formacion.length > 0">
     <h2 class="h5 text-uppercase fw-bold border-bottom border-2 border-warning pb-2 mb-3">
       Formación y entrenamiento
     </h2>

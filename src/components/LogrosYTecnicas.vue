@@ -6,10 +6,15 @@ defineProps({
 })
 
 function badgeResultado(resultado) {
-  if (resultado === 'Victoria') return 'bg-success'
-  if (resultado === 'Derrota') return 'bg-danger'
-  if (resultado === 'Decisivo') return 'bg-warning text-dark'
-  return 'bg-secondary'
+  if (resultado === 'Victoria') {
+    return 'bg-success'
+  } else if (resultado === 'Derrota') {
+    return 'bg-danger'
+  } else if (resultado === 'Decisivo') {
+    return 'bg-warning text-dark'
+  } else {
+    return 'bg-secondary'
+  }
 }
 </script>
 
@@ -25,14 +30,14 @@ function badgeResultado(resultado) {
         <footer v-if="logros.cita.autor" class="small text-white-50">— {{ logros.cita.autor }}</footer>
       </blockquote>
 
-      <ul v-if="logros.items?.length" class="list-unstyled mb-0">
+      <ul v-if="logros.items && logros.items.length > 0" class="list-unstyled mb-0">
         <li v-for="(logro, index) in logros.items" :key="index" class="py-1 border-bottom border-light">
           <span class="badge bg-warning text-dark me-2">{{ index + 1 }}</span>{{ logro }}
         </li>
       </ul>
     </section>
 
-    <section v-if="tecnicas?.length" class="mb-4">
+    <section v-if="tecnicas && tecnicas.length > 0" class="mb-4">
       <h2 class="h5 text-uppercase fw-bold border-bottom border-2 border-warning pb-2 mb-3">
         Técnicas y transformaciones
       </h2>
@@ -41,7 +46,7 @@ function badgeResultado(resultado) {
       </div>
     </section>
 
-    <section v-if="enfrentamientos?.length">
+    <section v-if="enfrentamientos && enfrentamientos.length > 0">
       <h2 class="h5 text-uppercase fw-bold border-bottom border-2 border-warning pb-2 mb-3">
         Enfrentamientos destacados
       </h2>

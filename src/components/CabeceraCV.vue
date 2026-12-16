@@ -1,7 +1,11 @@
 <script setup>
+import { ref } from 'vue'
+
 defineProps({
   cabecera: { type: Object, required: true },
 })
+
+const fotoError = ref(false)
 </script>
 
 <template>
@@ -9,12 +13,13 @@ defineProps({
     <div class="row align-items-center g-4">
       <div class="col-auto">
         <img
-          v-if="cabecera.foto"
+          v-if="cabecera.foto && !fotoError"
           :src="cabecera.foto"
           alt="Foto de Son Goku"
           class="img-fluid rounded border border-warning border-2"
           width="120"
           height="150"
+          @error="fotoError = true"
         />
       </div>
       <div class="col">
